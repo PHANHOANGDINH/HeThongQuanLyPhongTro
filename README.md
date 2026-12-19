@@ -1,59 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Hệ thống quản lý phòng trọ
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Đồ án môn PHP mã nguồn mở. Website quản lý phòng trọ viết bằng Laravel 12 theo mô hình MVC.
 
-## About Laravel
+## Yêu cầu
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- XAMPP có PHP 8.2 trở lên (bản PHP 8.0, 8.1 không chạy được Laravel 12).
+- Composer.
+- MySQL của XAMPP: user `root`, không mật khẩu.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Cài đặt
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Mở XAMPP, bật **MySQL**. Vào phpMyAdmin tạo database tên `phong_tro` (bảng mã `utf8mb4_unicode_ci`).
+2. Mở terminal trong thư mục project và chạy lần lượt:
 
-## Learning Laravel
+```bash
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+3. Mở trình duyệt vào http://127.0.0.1:8000
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Nếu MySQL của XAMPP không chạy ở cổng 3306, sửa `DB_PORT` trong file `.env` cho đúng.
 
-## Laravel Sponsors
+## Tài khoản đăng nhập
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Email | Mật khẩu |
+|---|---|
+| admin@gmail.com | 123456 |
 
-### Premium Partners
+## Cấu trúc MVC
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Thành phần | Thư mục | Vai trò |
+|---|---|---|
+| Model | `app/Models` | Làm việc với bảng trong database |
+| View | `resources/views` | Giao diện Blade, mọi trang `@extends('layout')` |
+| Controller | `app/Http/Controllers` | Nhận yêu cầu, gọi Model, trả về View |
+| Route | `routes/web.php` | Khai báo đường dẫn nào gọi Controller nào |
 
-## Contributing
+Các file dùng chung:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- `resources/views/layout.blade.php`: khung trang có menu trái và thanh trên.
+- `resources/views/thong-bao.blade.php`: hiện `session('thanh_cong')`, `session('loi')` và lỗi nhập liệu.
+- `public/css/style.css`: mọi chỉnh sửa giao diện để ở đây.
+- `lang/vi/validation.php`: thông báo lỗi nhập liệu tiếng Việt.
 
-## Code of Conduct
+Trang mới viết theo mẫu:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```blade
+@extends('layout')
 
-## Security Vulnerabilities
+@section('tieu_de', 'Danh sách phòng')
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+@section('noi_dung')
+    <div class="khung">...</div>
+@endsection
+```
 
-## License
+Route mới đặt trong nhóm `middleware('auth')` của `routes/web.php`, ở chỗ có chú thích tên mình.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Quy ước nhóm
+
+- Mỗi task một nhánh, đặt tên `KAN-xx-ten`, ví dụ `KAN-13-danh-sach-phong`.
+- Commit ghi mã task ở đầu, ví dụ `KAN-13 Them trang danh sach phong`.
+- Làm xong tạo Pull Request vào `main`, không push thẳng lên `main`.
+- Đặt tên bằng tiếng Việt không dấu: `PhongController`, `danhSach()`, `$thongBao`.
