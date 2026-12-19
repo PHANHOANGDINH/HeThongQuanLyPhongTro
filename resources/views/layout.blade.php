@@ -58,7 +58,7 @@
                     <i class="bi bi-person-circle"></i> {{ Auth::user()->name }}
                 </span>
 
-                <form method="POST" action="{{ url('/dang-xuat') }}">
+                <form method="POST" action="{{ route('dang-xuat') }}">
                     @csrf
                     <button type="submit" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-box-arrow-right"></i> Đăng xuất

@@ -115,3 +115,18 @@ body {
     flex-grow: 1;
     min-width: 0;
 }
+
+/* Trang đăng nhập: khung nằm giữa màn hình */
+.trang-dang-nhap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.khung-dang-nhap {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+}

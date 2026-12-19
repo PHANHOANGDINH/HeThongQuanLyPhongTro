@@ -1,9 +1,23 @@
 <?php
 
+use App\Http\Controllers\DangNhapController;
 use App\Http\Controllers\TrangChuController;
 use Illuminate\Support\Facades\Route;
 
+// Chỉ dành cho người chưa đăng nhập, giới hạn 10 lần gửi mỗi phút để chống dò mật khẩu.
+Route::middleware(['guest', 'throttle:10,1'])->group(function () {
+    Route::get('/dang-nhap', [DangNhapController::class, 'form'])->name('login');
+    Route::post('/dang-nhap', [DangNhapController::class, 'dangNhap'])->name('dang-nhap');
+});
+
+// Phải đăng nhập mới vào được.
 Route::middleware('auth')->group(function () {
+    Route::get('/', [TrangChuController::class, 'index'])->name('trang-chu');
+    Route::post('/dang-xuat', [DangNhapController::class, 'dangXuat'])->name('dang-xuat');
+
+    // Oanh: thêm route Phòng (/phong) và Khách thuê (/khach-thue) ở đây.
+    // Phát: thêm route Hợp đồng (/hop-dong) và Hóa đơn (/hoa-don) ở đây.
+
     // Đường dẫn chưa có trang thì hiện "Chức năng đang được xây dựng" thay cho lỗi 404.
     Route::fallback([TrangChuController::class, 'dangXayDung']);
 });

@@ -2,18 +2,13 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    // Chưa đăng nhập mà vào trang chủ thì bị chuyển về trang đăng nhập.
+    public function test_chua_dang_nhap_bi_chuyen_ve_trang_dang_nhap(): void
     {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
+        $this->get('/')->assertRedirect('/dang-nhap');
     }
 }
