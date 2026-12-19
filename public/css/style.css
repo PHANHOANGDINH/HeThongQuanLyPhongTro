@@ -1,0 +1,117 @@
+/* Mọi chỉnh sửa giao diện của website đặt trong file này. */
+
+/* Bảng màu chung */
+:root {
+    --mau-chu-dao: #198754;
+    --mau-chu-dao-dam: #146c43;
+    --mau-chu-dao-nhat: #e8f3ee;
+    --mau-nen: #f3f4f6;
+    --bo-goc: 12px;
+}
+
+body {
+    background-color: var(--mau-nen);
+}
+
+/* Khung trắng bo góc dùng cho nội dung mỗi trang */
+.khung,
+.card {
+    background-color: #fff;
+    border: 0;
+    border-radius: var(--bo-goc);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.khung {
+    padding: 1.5rem;
+}
+
+/* Nút chính và ô nhập dùng màu xanh lá */
+.btn-primary {
+    --bs-btn-bg: var(--mau-chu-dao);
+    --bs-btn-border-color: var(--mau-chu-dao);
+    --bs-btn-hover-bg: var(--mau-chu-dao-dam);
+    --bs-btn-hover-border-color: var(--mau-chu-dao-dam);
+    --bs-btn-active-bg: var(--mau-chu-dao-dam);
+    --bs-btn-active-border-color: var(--mau-chu-dao-dam);
+    --bs-btn-disabled-bg: var(--mau-chu-dao);
+    --bs-btn-disabled-border-color: var(--mau-chu-dao);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mau-chu-dao);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+/* Menu dọc bên trái */
+.thanh-ben {
+    background-color: #fff;
+}
+
+.thuong-hieu {
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    color: var(--mau-chu-dao);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.menu-trai {
+    padding: 0.5rem 0.75rem;
+}
+
+.menu-trai .nav-link {
+    margin-bottom: 0.25rem;
+    border-radius: 8px;
+    color: #374151;
+}
+
+.menu-trai .nav-link i {
+    margin-right: 0.5rem;
+}
+
+.menu-trai .nav-link:hover {
+    background-color: var(--mau-chu-dao-nhat);
+    color: var(--mau-chu-dao);
+}
+
+.menu-trai .nav-link.active {
+    background-color: var(--mau-chu-dao);
+    color: #fff;
+}
+
+/* Trên máy tính: menu luôn hiện và đứng yên khi cuộn trang */
+@media (min-width: 992px) {
+    .thanh-ben {
+        position: sticky;
+        top: 0;
+        width: 240px;
+        height: 100vh;
+        flex-shrink: 0;
+        border-right: 1px solid #e5e7eb;
+    }
+}
+
+/* Thanh trên cùng */
+.thanh-tren {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Icon lớn ở giữa trang thông báo */
+.bieu-tuong-lon {
+    color: var(--mau-chu-dao);
+    font-size: 3rem;
+}
+
+/* Phần nội dung bên phải menu chiếm hết chỗ còn lại */
+.noi-dung-chinh {
+    flex-grow: 1;
+    min-width: 0;
+}
