@@ -1,0 +1,37 @@
+<?php
+
+// Thông báo lỗi nhập liệu tiếng Việt. Luật nào không có ở đây sẽ dùng bản tiếng Anh.
+return [
+    'required' => ':attribute không được để trống.',
+    'email' => ':attribute không đúng định dạng email.',
+    'string' => ':attribute phải là chuỗi ký tự.',
+    'integer' => ':attribute phải là số nguyên.',
+    'numeric' => ':attribute phải là số.',
+    'date' => ':attribute không phải là ngày hợp lệ.',
+    'after' => ':attribute phải sau ngày :date.',
+    'after_or_equal' => ':attribute phải từ ngày :date trở đi.',
+    'unique' => ':attribute đã tồn tại.',
+    'exists' => ':attribute không tồn tại.',
+    'in' => ':attribute không hợp lệ.',
+    'confirmed' => ':attribute xác nhận không khớp.',
+
+    'min' => [
+        'numeric' => ':attribute phải lớn hơn hoặc bằng :min.',
+        'string' => ':attribute phải có ít nhất :min ký tự.',
+        'array' => ':attribute phải có ít nhất :min phần tử.',
+        'file' => ':attribute phải có dung lượng ít nhất :min KB.',
+    ],
+
+    'max' => [
+        'numeric' => ':attribute không được lớn hơn :max.',
+        'string' => ':attribute không được dài quá :max ký tự.',
+        'array' => ':attribute không được có quá :max phần tử.',
+        'file' => ':attribute không được lớn hơn :max KB.',
+    ],
+
+    // Tên tiếng Việt của các ô nhập liệu, hiển thị thay cho :attribute.
+    'attributes' => [
+        'email' => 'Email',
+        'mat_khau' => 'Mật khẩu',
+    ],
+];
