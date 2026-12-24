@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('ten_phong', 50)->unique();
             $table->unsignedInteger('gia_thue');           // đồng / tháng
             $table->decimal('dien_tich', 6, 2);            // m²
-            $table->string('trang_thai', 20)->default('trong'); // trong | dang_thue
+            $table->string('trang_thai', 20)->default('trong'); // trong | dang_thue | dang_sua
             $table->timestamps();
         });
     }

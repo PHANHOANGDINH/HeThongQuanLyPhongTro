@@ -9,10 +9,19 @@ class Phong extends Model
     // Các trạng thái của phòng
     const TRONG = 'trong';
     const DANG_THUE = 'dang_thue';
+    const DANG_SUA = 'dang_sua';
 
     const DANH_SACH_TRANG_THAI = [
         self::TRONG => 'Còn trống',
         self::DANG_THUE => 'Đang thuê',
+        self::DANG_SUA => 'Đang sửa chữa',
+    ];
+
+    // Màu nhãn Bootstrap cho từng trạng thái
+    const MAU_TRANG_THAI = [
+        self::TRONG => 'success',
+        self::DANG_THUE => 'primary',
+        self::DANG_SUA => 'warning',
     ];
 
     protected $fillable = [
@@ -38,5 +47,11 @@ class Phong extends Model
     public function tenTrangThai(): string
     {
         return self::DANH_SACH_TRANG_THAI[$this->trang_thai] ?? $this->trang_thai;
+    }
+
+    // Màu nhãn của trạng thái, ví dụ: "success"
+    public function mauTrangThai(): string
+    {
+        return self::MAU_TRANG_THAI[$this->trang_thai] ?? 'secondary';
     }
 }

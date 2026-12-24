@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DangNhapController;
+use App\Http\Controllers\PhongController;
 use App\Http\Controllers\TrangChuController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/dang-xuat', [DangNhapController::class, 'dangXuat'])->name('dang-xuat');
 
     // Oanh: thêm route Phòng (/phong) và Khách thuê (/khach-thue) ở đây.
+    Route::get('/phong', [PhongController::class, 'danhSach'])->name('phong.danh-sach');
     // Phát: thêm route Hợp đồng (/hop-dong) và Hóa đơn (/hoa-don) ở đây.
 
     // Đường dẫn chưa có trang thì hiện "Chức năng đang được xây dựng" thay cho lỗi 404.
