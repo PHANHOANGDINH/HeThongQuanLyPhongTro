@@ -159,3 +159,8 @@ body {
 .khung-form {
     max-width: 640px;
 }
+
+/* Ô tìm kiếm trên trang danh sách */
+.o-tim-kiem {
+    max-width: 480px;
+}

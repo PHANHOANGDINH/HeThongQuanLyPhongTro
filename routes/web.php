@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DangNhapController;
+use App\Http\Controllers\KhachThueController;
 use App\Http\Controllers\PhongController;
 use App\Http\Controllers\TrangChuController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/phong', [PhongController::class, 'luu'])->name('phong.luu');
     Route::get('/phong/{phong}/sua', [PhongController::class, 'formSua'])->name('phong.sua');
     Route::put('/phong/{phong}', [PhongController::class, 'capNhat'])->name('phong.cap-nhat');
+
+    Route::get('/khach-thue', [KhachThueController::class, 'danhSach'])->name('khach-thue.danh-sach');
+
     // Phát: thêm route Hợp đồng (/hop-dong) và Hóa đơn (/hoa-don) ở đây.
 
     // Đường dẫn chưa có trang thì hiện "Chức năng đang được xây dựng" thay cho lỗi 404.

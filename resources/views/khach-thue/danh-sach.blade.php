@@ -1,0 +1,62 @@
+@extends('layout')
+
+@section('tieu_de', 'Danh sách khách thuê')
+
+@section('noi_dung')
+    <h1 class="h4 mb-3">Danh sách khách thuê</h1>
+
+    <div class="khung">
+        {{-- Ô tìm kiếm theo họ tên hoặc số điện thoại --}}
+        <form method="GET" action="{{ route('khach-thue.danh-sach') }}" class="o-tim-kiem mb-3">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" name="tu_khoa" class="form-control" value="{{ $tuKhoa }}"
+                       placeholder="Tìm theo họ tên hoặc số điện thoại">
+                <button type="submit" class="btn btn-primary">Tìm</button>
+            </div>
+        </form>
+
+        @if ($tuKhoa !== '')
+            <p class="text-secondary">
+                Tìm thấy {{ $danhSachKhach->total() }} khách với từ khóa "<strong>{{ $tuKhoa }}</strong>".
+                <a href="{{ route('khach-thue.danh-sach') }}">Xóa tìm kiếm</a>
+            </p>
+        @endif
+
+        @if ($danhSachKhach->isEmpty())
+            <div class="text-center text-secondary py-5">
+                <i class="bi bi-people bieu-tuong-lon"></i>
+                <p class="mt-3 mb-0">{{ $tuKhoa !== '' ? 'Không tìm thấy khách thuê nào.' : 'Chưa có khách thuê nào.' }}</p>
+            </div>
+        @else
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Họ tên</th>
+                            <th>Số điện thoại</th>
+                            <th>CCCD</th>
+                            <th>Quê quán</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($danhSachKhach as $khach)
+                            <tr>
+                                <td>{{ $danhSachKhach->firstItem() + $loop->index }}</td>
+                                <td class="fw-semibold">{{ $khach->ho_ten }}</td>
+                                <td>{{ $khach->so_dien_thoai }}</td>
+                                <td>{{ $khach->cccd }}</td>
+                                <td>{{ $khach->que_quan }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-3">
+                {{ $danhSachKhach->links() }}
+            </div>
+        @endif
+    </div>
+@endsection
