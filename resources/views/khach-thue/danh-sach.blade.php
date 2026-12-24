@@ -3,7 +3,12 @@
 @section('tieu_de', 'Danh sách khách thuê')
 
 @section('noi_dung')
-    <h1 class="h4 mb-3">Danh sách khách thuê</h1>
+    <div class="d-flex align-items-center mb-3">
+        <h1 class="h4 mb-0">Danh sách khách thuê</h1>
+        <a href="{{ route('khach-thue.them') }}" class="btn btn-primary ms-auto">
+            <i class="bi bi-plus-lg"></i> Thêm khách
+        </a>
+    </div>
 
     <div class="khung">
         {{-- Ô tìm kiếm theo họ tên hoặc số điện thoại --}}
@@ -38,6 +43,7 @@
                             <th>Số điện thoại</th>
                             <th>CCCD</th>
                             <th>Quê quán</th>
+                            <th class="text-end">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -48,6 +54,12 @@
                                 <td>{{ $khach->so_dien_thoai }}</td>
                                 <td>{{ $khach->cccd }}</td>
                                 <td>{{ $khach->que_quan }}</td>
+                                <td class="text-end">
+                                    <a href="{{ route('khach-thue.sua', $khach) }}"
+                                       class="btn btn-outline-secondary btn-sm" title="Sửa">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </a>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>

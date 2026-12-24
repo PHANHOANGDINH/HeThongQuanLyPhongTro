@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KhachThue;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class KhachThueController extends Controller
 {
@@ -32,6 +33,61 @@ class KhachThueController extends Controller
         return view('khach-thue.danh-sach', [
             'danhSachKhach' => $danhSachKhach,
             'tuKhoa' => $tuKhoa,
+        ]);
+    }
+
+    // Hiện form thêm khách thuê.
+    public function formThem()
+    {
+        return view('khach-thue.form', ['khachThue' => new KhachThue()]);
+    }
+
+    // Kiểm tra dữ liệu và lưu khách mới.
+    public function luu(Request $request)
+    {
+        $khachThue = KhachThue::create($this->kiemTra($request));
+
+        return redirect()->route('khach-thue.danh-sach')
+            ->with('thanh_cong', "Đã thêm khách {$khachThue->ho_ten}.");
+    }
+
+    // Hiện form sửa khách, điền sẵn thông tin hiện tại.
+    public function formSua(KhachThue $khachThue)
+    {
+        return view('khach-thue.form', ['khachThue' => $khachThue]);
+    }
+
+    // Kiểm tra dữ liệu và cập nhật khách.
+    public function capNhat(Request $request, KhachThue $khachThue)
+    {
+        $khachThue->update($this->kiemTra($request, $khachThue));
+
+        return redirect()->route('khach-thue.danh-sach')
+            ->with('thanh_cong', "Đã cập nhật khách {$khachThue->ho_ten}.");
+    }
+
+    // Luật kiểm tra dùng chung cho thêm và sửa.
+    // Nhập sai thì Laravel tự quay lại form, báo lỗi tiếng Việt và giữ dữ liệu đã nhập.
+    private function kiemTra(Request $request, ?KhachThue $khachThue = null): array
+    {
+        // Bỏ khoảng trắng, dấu chấm, gạch ngang người dùng gõ kèm, ví dụ "0901 234 567" thành "0901234567".
+        $request->merge([
+            'so_dien_thoai' => preg_replace('/[\s.\-]/', '', (string) $request->input('so_dien_thoai')),
+            'cccd' => preg_replace('/[\s.\-]/', '', (string) $request->input('cccd')),
+        ]);
+
+        return $request->validate([
+            'ho_ten' => 'required|string|max:100',
+            // Số điện thoại Việt Nam: đúng 10 chữ số, bắt đầu bằng 0.
+            'so_dien_thoai' => ['required', 'regex:/^0[0-9]{9}$/'],
+            'cccd' => [
+                'required', 'digits:12',
+                // Không trùng CCCD khách khác; khi sửa thì bỏ qua chính khách đang sửa.
+                Rule::unique('khach_thues', 'cccd')->ignore($khachThue?->id),
+            ],
+            'que_quan' => 'required|string|max:255',
+        ], [
+            'so_dien_thoai.regex' => 'Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.',
         ]);
     }
 }

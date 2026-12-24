@@ -13,6 +13,8 @@ return [
     'unique' => ':attribute đã tồn tại.',
     'exists' => ':attribute không tồn tại.',
     'in' => ':attribute không hợp lệ.',
+    'digits' => ':attribute phải gồm đúng :digits chữ số.',
+    'regex' => ':attribute không đúng định dạng.',
     'confirmed' => ':attribute xác nhận không khớp.',
 
     'min' => [
@@ -37,5 +39,9 @@ return [
         'gia_thue' => 'Giá thuê',
         'dien_tich' => 'Diện tích',
         'trang_thai' => 'Trạng thái',
+        'ho_ten' => 'Họ tên',
+        'so_dien_thoai' => 'Số điện thoại',
+        'cccd' => 'CCCD',
+        'que_quan' => 'Quê quán',
     ],
 ];
