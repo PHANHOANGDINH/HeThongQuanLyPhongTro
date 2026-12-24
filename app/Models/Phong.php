@@ -24,6 +24,9 @@ class Phong extends Model
         self::DANG_SUA => 'warning',
     ];
 
+    // Các diện tích (m²) cho chọn trong form thêm, sửa phòng
+    const DANH_SACH_DIEN_TICH = [10, 12, 15, 18, 20, 22, 25, 28, 30, 35, 40, 45, 50];
+
     protected $fillable = [
         'ten_phong',
         'gia_thue',

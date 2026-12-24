@@ -33,5 +33,9 @@ return [
     'attributes' => [
         'email' => 'Email',
         'mat_khau' => 'Mật khẩu',
+        'ten_phong' => 'Tên phòng',
+        'gia_thue' => 'Giá thuê',
+        'dien_tich' => 'Diện tích',
+        'trang_thai' => 'Trạng thái',
     ],
 ];

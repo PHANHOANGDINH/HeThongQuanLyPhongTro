@@ -154,3 +154,8 @@ body {
     --bs-pagination-active-border-color: var(--mau-chu-dao);
     margin-bottom: 0;
 }
+
+/* Form thêm, sửa không kéo dài hết màn hình */
+.khung-form {
+    max-width: 640px;
+}

@@ -3,7 +3,12 @@
 @section('tieu_de', 'Danh sách phòng')
 
 @section('noi_dung')
-    <h1 class="h4 mb-3">Danh sách phòng</h1>
+    <div class="d-flex align-items-center mb-3">
+        <h1 class="h4 mb-0">Danh sách phòng</h1>
+        <a href="{{ route('phong.them') }}" class="btn btn-primary ms-auto">
+            <i class="bi bi-plus-lg"></i> Thêm phòng
+        </a>
+    </div>
 
     <div class="khung">
         {{-- Nút lọc theo trạng thái --}}
@@ -35,6 +40,7 @@
                             <th class="text-end">Giá thuê (đ/tháng)</th>
                             <th class="text-end">Diện tích (m²)</th>
                             <th>Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -48,6 +54,12 @@
                                     <span class="badge text-bg-{{ $phong->mauTrangThai() }}">
                                         {{ $phong->tenTrangThai() }}
                                     </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ route('phong.sua', $phong) }}"
+                                       class="btn btn-outline-secondary btn-sm" title="Sửa">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach

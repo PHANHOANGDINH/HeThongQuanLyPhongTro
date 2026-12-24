@@ -18,6 +18,10 @@ Route::middleware('auth')->group(function () {
 
     // Oanh: thêm route Phòng (/phong) và Khách thuê (/khach-thue) ở đây.
     Route::get('/phong', [PhongController::class, 'danhSach'])->name('phong.danh-sach');
+    Route::get('/phong/them', [PhongController::class, 'formThem'])->name('phong.them');
+    Route::post('/phong', [PhongController::class, 'luu'])->name('phong.luu');
+    Route::get('/phong/{phong}/sua', [PhongController::class, 'formSua'])->name('phong.sua');
+    Route::put('/phong/{phong}', [PhongController::class, 'capNhat'])->name('phong.cap-nhat');
     // Phát: thêm route Hợp đồng (/hop-dong) và Hóa đơn (/hoa-don) ở đây.
 
     // Đường dẫn chưa có trang thì hiện "Chức năng đang được xây dựng" thay cho lỗi 404.
