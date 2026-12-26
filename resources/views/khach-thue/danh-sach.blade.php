@@ -59,6 +59,13 @@
                                        class="btn btn-outline-secondary btn-sm" title="Sửa">
                                         <i class="bi bi-pencil"></i> Sửa
                                     </a>
+                                    {{-- Bấm Xóa thì mở hộp hỏi lại, chưa xóa ngay --}}
+                                    <button type="button" class="btn btn-outline-danger btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#hopXoaKhach"
+                                            data-ten="{{ $khach->ho_ten }}"
+                                            data-duong-dan="{{ route('khach-thue.xoa', $khach) }}">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
                                 </td>
                             </tr>
                         @endforeach
@@ -71,4 +78,36 @@
             </div>
         @endif
     </div>
+
+    {{-- Hộp hỏi lại trước khi xóa khách thuê --}}
+    <div class="modal fade" id="hopXoaKhach" tabindex="-1" aria-labelledby="tieuDeXoaKhach" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" class="modal-content" id="formXoaKhach">
+                @csrf
+                @method('DELETE')
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tieuDeXoaKhach">Xóa khách thuê</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    Bạn có chắc muốn xóa khách <strong id="tenKhachXoa"></strong>? Không thể hoàn tác sau khi xóa.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Xóa khách
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Khi hộp hỏi lại mở ra: điền tên khách và đường dẫn xóa của khách vừa bấm.
+        document.getElementById('hopXoaKhach').addEventListener('show.bs.modal', function (suKien) {
+            const nut = suKien.relatedTarget;
+            document.getElementById('tenKhachXoa').textContent = nut.dataset.ten;
+            document.getElementById('formXoaKhach').action = nut.dataset.duongDan;
+        });
+    </script>
 @endsection

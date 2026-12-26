@@ -66,6 +66,18 @@ class KhachThueController extends Controller
             ->with('thanh_cong', "Đã cập nhật khách {$khachThue->ho_ten}.");
     }
 
+    // Xóa khách thuê. Khách đã có hợp đồng thì không cho xóa.
+    public function xoa(KhachThue $khachThue)
+    {
+        if ($khachThue->coHopDong()) {
+            return back()->with('loi', "Không thể xóa khách {$khachThue->ho_ten} vì khách đã có hợp đồng.");
+        }
+
+        $khachThue->delete();
+
+        return back()->with('thanh_cong', "Đã xóa khách {$khachThue->ho_ten}.");
+    }
+
     // Luật kiểm tra dùng chung cho thêm và sửa.
     // Nhập sai thì Laravel tự quay lại form, báo lỗi tiếng Việt và giữ dữ liệu đã nhập.
     private function kiemTra(Request $request, ?KhachThue $khachThue = null): array

@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/khach-thue', [KhachThueController::class, 'luu'])->name('khach-thue.luu');
     Route::get('/khach-thue/{khachThue}/sua', [KhachThueController::class, 'formSua'])->name('khach-thue.sua');
     Route::put('/khach-thue/{khachThue}', [KhachThueController::class, 'capNhat'])->name('khach-thue.cap-nhat');
+    Route::delete('/khach-thue/{khachThue}', [KhachThueController::class, 'xoa'])->name('khach-thue.xoa');
 
     // Phát: thêm route Hợp đồng (/hop-dong) và Hóa đơn (/hoa-don) ở đây.
 
