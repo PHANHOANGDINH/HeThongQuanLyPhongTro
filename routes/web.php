@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DangNhapController;
+use App\Http\Controllers\HoaDonController;
 use App\Http\Controllers\HopDongController;
 use App\Http\Controllers\KhachThueController;
 use App\Http\Controllers\PhongController;
@@ -36,6 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/hop-dong/them', [HopDongController::class, 'formThem'])->name('hop-dong.them');
     Route::post('/hop-dong', [HopDongController::class, 'luu'])->name('hop-dong.luu');
     Route::post('/hop-dong/{hopDong}/ket-thuc', [HopDongController::class, 'ketThuc'])->name('hop-dong.ket-thuc');
+
+    Route::get('/hoa-don', [HoaDonController::class, 'danhSach'])->name('hoa-don.danh-sach');
+    Route::get('/hoa-don/{hoaDon}', [HoaDonController::class, 'chiTiet'])->name('hoa-don.chi-tiet');
 
     // Đường dẫn chưa có trang thì hiện "Chức năng đang được xây dựng" thay cho lỗi 404.
     Route::fallback([TrangChuController::class, 'dangXayDung']);

@@ -164,3 +164,8 @@ body {
 .o-tim-kiem {
     max-width: 480px;
 }
+
+/* Khung trang chi tiết hóa đơn */
+.khung-hoa-don {
+    max-width: 860px;
+}
