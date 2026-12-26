@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class Phong extends Model
 {
@@ -56,5 +58,14 @@ class Phong extends Model
     public function mauTrangThai(): string
     {
         return self::MAU_TRANG_THAI[$this->trang_thai] ?? 'secondary';
+    }
+
+    // Phòng đã có hợp đồng chưa (dùng để chặn xóa phòng).
+    // Bảng hop_dongs do phần Hợp đồng tạo, nối sang phòng bằng cột phong_id.
+    // Khi bảng chưa được tạo thì coi như phòng chưa có hợp đồng nào.
+    public function coHopDong(): bool
+    {
+        return Schema::hasTable('hop_dongs')
+            && DB::table('hop_dongs')->where('phong_id', $this->id)->exists();
     }
 }

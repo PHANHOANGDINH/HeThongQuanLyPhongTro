@@ -76,6 +76,18 @@ class PhongController extends Controller
             ->with('thanh_cong', "Đã cập nhật phòng {$phong->ten_phong}.");
     }
 
+    // Xóa phòng. Phòng đã có hợp đồng thì không cho xóa.
+    public function xoa(Phong $phong)
+    {
+        if ($phong->coHopDong()) {
+            return back()->with('loi', "Không thể xóa phòng {$phong->ten_phong} vì phòng đã có hợp đồng.");
+        }
+
+        $phong->delete();
+
+        return back()->with('thanh_cong', "Đã xóa phòng {$phong->ten_phong}.");
+    }
+
     // Luật kiểm tra dùng chung cho thêm và sửa.
     // Nhập sai thì Laravel tự quay lại form, báo lỗi tiếng Việt và giữ dữ liệu đã nhập.
     private function kiemTra(Request $request, ?Phong $phong = null): array

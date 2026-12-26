@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/phong', [PhongController::class, 'luu'])->name('phong.luu');
     Route::get('/phong/{phong}/sua', [PhongController::class, 'formSua'])->name('phong.sua');
     Route::put('/phong/{phong}', [PhongController::class, 'capNhat'])->name('phong.cap-nhat');
+    Route::delete('/phong/{phong}', [PhongController::class, 'xoa'])->name('phong.xoa');
 
     Route::get('/khach-thue', [KhachThueController::class, 'danhSach'])->name('khach-thue.danh-sach');
     Route::get('/khach-thue/them', [KhachThueController::class, 'formThem'])->name('khach-thue.them');

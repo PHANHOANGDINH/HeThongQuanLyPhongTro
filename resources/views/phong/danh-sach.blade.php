@@ -60,6 +60,13 @@
                                        class="btn btn-outline-secondary btn-sm" title="Sửa">
                                         <i class="bi bi-pencil"></i> Sửa
                                     </a>
+                                    {{-- Bấm Xóa thì mở hộp hỏi lại, chưa xóa ngay --}}
+                                    <button type="button" class="btn btn-outline-danger btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#hopXoaPhong"
+                                            data-ten="{{ $phong->ten_phong }}"
+                                            data-duong-dan="{{ route('phong.xoa', $phong) }}">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
                                 </td>
                             </tr>
                         @endforeach
@@ -72,4 +79,36 @@
             </div>
         @endif
     </div>
+
+    {{-- Hộp hỏi lại trước khi xóa phòng --}}
+    <div class="modal fade" id="hopXoaPhong" tabindex="-1" aria-labelledby="tieuDeXoaPhong" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" class="modal-content" id="formXoaPhong">
+                @csrf
+                @method('DELETE')
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tieuDeXoaPhong">Xóa phòng</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    Bạn có chắc muốn xóa phòng <strong id="tenPhongXoa"></strong>? Không thể hoàn tác sau khi xóa.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Xóa phòng
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Khi hộp hỏi lại mở ra: điền tên phòng và đường dẫn xóa của phòng vừa bấm.
+        document.getElementById('hopXoaPhong').addEventListener('show.bs.modal', function (suKien) {
+            const nut = suKien.relatedTarget;
+            document.getElementById('tenPhongXoa').textContent = nut.dataset.ten;
+            document.getElementById('formXoaPhong').action = nut.dataset.duongDan;
+        });
+    </script>
 @endsection
