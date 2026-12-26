@@ -28,6 +28,7 @@
                             <th class="text-end">Giá thuê (đ/tháng)</th>
                             <th class="text-end">Tiền cọc (đ)</th>
                             <th>Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -43,6 +44,17 @@
                                     <span class="badge text-bg-{{ $hopDong->mauTrangThai() }}">
                                         {{ $hopDong->tenTrangThai() }}
                                     </span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @if ($hopDong->dangHieuLuc())
+                                        <form method="POST" action="{{ route('hop-dong.ket-thuc', $hopDong) }}" class="d-inline"
+                                              onsubmit="return confirm('Kết thúc hợp đồng này? Phòng sẽ trở lại còn trống. Hãy lập hóa đơn tháng cuối trước khi kết thúc.')">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-x-circle"></i> Kết thúc
+                                            </button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

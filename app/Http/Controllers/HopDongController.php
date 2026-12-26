@@ -69,6 +69,33 @@ class HopDongController extends Controller
             ->with('thanh_cong', "Đã lập hợp đồng phòng {$phong->ten_phong}.");
     }
 
+    // Kết thúc hợp đồng và trả phòng về còn trống.
+    public function ketThuc(HopDong $hopDong)
+    {
+        $daKetThuc = DB::transaction(function () use ($hopDong) {
+            // Chỉ đổi khi còn hiệu lực, bấm hai lần thì lần sau không ảnh hưởng đến phòng.
+            $soDong = HopDong::whereKey($hopDong->id)
+                ->where('trang_thai', HopDong::HIEU_LUC)
+                ->update(['trang_thai' => HopDong::DA_KET_THUC]);
+
+            if ($soDong === 0) {
+                return false;
+            }
+
+            $hopDong->phong->update(['trang_thai' => Phong::TRONG]);
+
+            return true;
+        });
+
+        if (!$daKetThuc) {
+            return redirect()->route('hop-dong.danh-sach')
+                ->with('loi', 'Hợp đồng này đã kết thúc trước đó.');
+        }
+
+        return redirect()->route('hop-dong.danh-sach')
+            ->with('thanh_cong', "Đã kết thúc hợp đồng phòng {$hopDong->phong->ten_phong}.");
+    }
+
     // Phòng cho thuê được: trạng thái còn trống và không có hợp đồng nào đang hiệu lực.
     private function phongTrong()
     {
