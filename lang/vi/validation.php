@@ -8,6 +8,7 @@ return [
     'integer' => ':attribute phải là số nguyên.',
     'numeric' => ':attribute phải là số.',
     'date' => ':attribute không phải là ngày hợp lệ.',
+    'date_format' => ':attribute không đúng định dạng.',
     'after' => ':attribute phải sau ngày :date.',
     'after_or_equal' => ':attribute phải từ ngày :date trở đi.',
     'unique' => ':attribute đã tồn tại.',
@@ -43,5 +44,10 @@ return [
         'so_dien_thoai' => 'Số điện thoại',
         'cccd' => 'CCCD',
         'que_quan' => 'Quê quán',
+        'phong_id' => 'Phòng',
+        'khach_thue_id' => 'Khách thuê',
+        'ngay_bat_dau' => 'Ngày bắt đầu',
+        'ngay_ket_thuc' => 'Ngày kết thúc',
+        'tien_coc' => 'Tiền cọc',
     ],
 ];

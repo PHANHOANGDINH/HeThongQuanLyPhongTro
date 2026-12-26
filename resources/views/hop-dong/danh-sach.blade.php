@@ -5,6 +5,9 @@
 @section('noi_dung')
     <div class="d-flex align-items-center mb-3">
         <h1 class="h4 mb-0">Danh sách hợp đồng</h1>
+        <a href="{{ route('hop-dong.them') }}" class="btn btn-primary ms-auto">
+            <i class="bi bi-plus-lg"></i> Lập hợp đồng
+        </a>
     </div>
 
     <div class="khung">
