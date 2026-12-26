@@ -47,6 +47,10 @@
                                 </td>
                                 <td class="text-end text-nowrap">
                                     @if ($hopDong->dangHieuLuc())
+                                        <a href="{{ route('hoa-don.them', ['hop_dong_id' => $hopDong->id]) }}"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            <i class="bi bi-receipt"></i> Lập hóa đơn
+                                        </a>
                                         <form method="POST" action="{{ route('hop-dong.ket-thuc', $hopDong) }}" class="d-inline"
                                               onsubmit="return confirm('Kết thúc hợp đồng này? Phòng sẽ trở lại còn trống. Hãy lập hóa đơn tháng cuối trước khi kết thúc.')">
                                             @csrf

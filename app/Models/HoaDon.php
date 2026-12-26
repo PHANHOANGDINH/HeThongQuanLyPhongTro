@@ -22,6 +22,10 @@ class HoaDon extends Model
         self::DA_THU => 'success',
     ];
 
+    // Đơn giá điền sẵn trong form, người lập sửa lại được
+    const DON_GIA_DIEN = 3500;   // đồng / kWh
+    const DON_GIA_NUOC = 15000;  // đồng / m³
+
     protected $fillable = [
         'hop_dong_id',
         'thang',
