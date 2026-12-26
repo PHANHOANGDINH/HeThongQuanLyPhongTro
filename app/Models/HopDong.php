@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class HopDong extends Model
 {
@@ -56,6 +57,12 @@ class HopDong extends Model
     public function khachThue(): BelongsTo
     {
         return $this->belongsTo(KhachThue::class);
+    }
+
+    // Một hợp đồng có nhiều hóa đơn, mỗi tháng một cái.
+    public function hoaDons(): HasMany
+    {
+        return $this->hasMany(HoaDon::class);
     }
 
     public function dangHieuLuc(): bool
