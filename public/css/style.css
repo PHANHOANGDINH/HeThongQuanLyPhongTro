@@ -130,3 +130,42 @@ body {
     max-width: 400px;
     padding: 2rem;
 }
+
+/* Nút lọc trạng thái trên trang danh sách */
+.loc-trang-thai {
+    gap: 0.5rem;
+}
+
+.loc-trang-thai .nav-link {
+    border: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+.loc-trang-thai .nav-link.active {
+    background-color: var(--mau-chu-dao);
+    border-color: var(--mau-chu-dao);
+}
+
+/* Thanh phân trang dùng màu xanh lá */
+.pagination {
+    --bs-pagination-color: var(--mau-chu-dao);
+    --bs-pagination-hover-color: var(--mau-chu-dao-dam);
+    --bs-pagination-active-bg: var(--mau-chu-dao);
+    --bs-pagination-active-border-color: var(--mau-chu-dao);
+    margin-bottom: 0;
+}
+
+/* Form thêm, sửa không kéo dài hết màn hình */
+.khung-form {
+    max-width: 640px;
+}
+
+/* Ô tìm kiếm trên trang danh sách */
+.o-tim-kiem {
+    max-width: 480px;
+}
+
+/* Khung trang chi tiết hóa đơn */
+.khung-hoa-don {
+    max-width: 860px;
+}
