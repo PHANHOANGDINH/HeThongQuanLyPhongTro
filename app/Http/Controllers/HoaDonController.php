@@ -102,6 +102,23 @@ class HoaDonController extends Controller
             ->with('thanh_cong', "Đã lập hóa đơn tháng {$hoaDon->tenThang()} cho phòng {$hopDong->phong->ten_phong}.");
     }
 
+    // Ghi nhận đã thu tiền và lưu lại thời điểm thu.
+    public function daThu(HoaDon $hoaDon)
+    {
+        // Chỉ đổi khi chưa thu, bấm hai lần thì ngày thu đầu tiên vẫn giữ nguyên.
+        $soDong = HoaDon::whereKey($hoaDon->id)
+            ->where('trang_thai', HoaDon::CHUA_THU)
+            ->update(['trang_thai' => HoaDon::DA_THU, 'ngay_thu' => now()]);
+
+        if ($soDong === 0) {
+            return redirect()->route('hoa-don.chi-tiet', $hoaDon)
+                ->with('loi', 'Hóa đơn này đã được thu trước đó.');
+        }
+
+        return redirect()->route('hoa-don.chi-tiet', $hoaDon)
+            ->with('thanh_cong', 'Đã ghi nhận thu tiền.');
+    }
+
     // Hóa đơn gần nhất của phòng, kể cả của khách thuê trước, vì đồng hồ điện nước đi theo phòng.
     private function hoaDonGanNhat(HopDong $hopDong): ?HoaDon
     {

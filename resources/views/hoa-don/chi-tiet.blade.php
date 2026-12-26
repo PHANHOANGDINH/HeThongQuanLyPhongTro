@@ -21,6 +21,9 @@
                     Trạng thái:
                     <span class="badge text-bg-{{ $hoaDon->mauTrangThai() }}">{{ $hoaDon->tenTrangThai() }}</span>
                 </div>
+                @if ($hoaDon->daThu())
+                    <div>Ngày thu: {{ $hoaDon->ngay_thu?->format('d/m/Y H:i') }}</div>
+                @endif
             </div>
         </div>
 
@@ -75,6 +78,18 @@
             <a href="{{ route('hoa-don.danh-sach') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left"></i> Danh sách
             </a>
+            <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+                <i class="bi bi-printer"></i> In hóa đơn
+            </button>
+            @unless ($hoaDon->daThu())
+                <form method="POST" action="{{ route('hoa-don.da-thu', $hoaDon) }}"
+                      onsubmit="return confirm('Xác nhận đã thu đủ tiền hóa đơn này?')">
+                    @csrf
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-cash-coin"></i> Đã thu tiền
+                    </button>
+                </form>
+            @endunless
         </div>
     </div>
 @endsection

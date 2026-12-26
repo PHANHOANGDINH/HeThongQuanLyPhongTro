@@ -169,3 +169,24 @@ body {
 .khung-hoa-don {
     max-width: 860px;
 }
+
+/* Khi in: ẩn menu, thanh trên và thông báo, chỉ còn nội dung trang */
+@media print {
+    .thanh-ben,
+    .thanh-tren,
+    .alert {
+        display: none !important;
+    }
+
+    body {
+        background-color: #fff;
+    }
+
+    .khung {
+        box-shadow: none;
+    }
+
+    .khung-hoa-don {
+        max-width: none;
+    }
+}

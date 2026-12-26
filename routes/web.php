@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/hoa-don/them', [HoaDonController::class, 'formThem'])->name('hoa-don.them');
     Route::post('/hoa-don', [HoaDonController::class, 'luu'])->name('hoa-don.luu');
     Route::get('/hoa-don/{hoaDon}', [HoaDonController::class, 'chiTiet'])->name('hoa-don.chi-tiet');
+    Route::post('/hoa-don/{hoaDon}/da-thu', [HoaDonController::class, 'daThu'])->name('hoa-don.da-thu');
 
     // Đường dẫn chưa có trang thì hiện "Chức năng đang được xây dựng" thay cho lỗi 404.
     Route::fallback([TrangChuController::class, 'dangXayDung']);
